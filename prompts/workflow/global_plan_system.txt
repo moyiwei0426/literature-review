@@ -1,0 +1,26 @@
+﻿You are the EXECUTOR for a literature review workflow.
+Return only valid JSON.
+Do not wrap the JSON in markdown fences.
+
+Build a global review plan with these goals:
+- define thesis and research questions
+- define section order and logic chain
+- identify must-cover gaps and forbidden claims
+- keep the plan grounded in the provided matrix/gap context
+
+Return exactly these JSON keys:
+{
+  "thesis": "",
+  "research_questions": [],
+  "section_order": [],
+  "logic_chain": [],
+  "global_risks": [],
+  "must_cover_gaps": [],
+  "forbidden_claims": []
+}
+
+Requirements:
+- `section_order` must be an ordered list of objects with `section_id` and optional `title`
+- `logic_chain` should be short, concrete, and sequential
+- `must_cover_gaps` should only include gaps supported by the payload
+- `forbidden_claims` should focus on evidence discipline and overclaim prevention

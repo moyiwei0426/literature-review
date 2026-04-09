@@ -1,0 +1,36 @@
+﻿{
+  "roles": {
+    "executor": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "base_url": "https://api.gptsapi.net/v1",
+      "api_key_env": "GPTSAPI_API_KEY",
+      "timeout_seconds": 120,
+      "max_retries": 2
+    },
+    "critic": {
+      "provider": "openai_compatible",
+      "model": "gpt-4o",
+      "base_url": "https://api.gptsapi.net/v1",
+      "api_key_env": "GPTSAPI_API_KEY",
+      "timeout_seconds": 120,
+      "max_retries": 2
+    },
+    "stylist": {
+      "provider": "openai_compatible",
+      "model": "gpt-4o",
+      "base_url": "https://api.gptsapi.net/v1",
+      "api_key_env": "GPTSAPI_API_KEY",
+      "timeout_seconds": 120,
+      "max_retries": 2
+    },
+    "auditor": {
+      "provider": "openai_compatible",
+      "model": "MiniMax-M2.7",
+      "base_url": "https://api.minimax.io/v1",
+      "api_key_env": "MINIMAX_API_KEY",
+      "timeout_seconds": 120,
+      "max_retries": 2
+    }
+  }
+}

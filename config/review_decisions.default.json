@@ -1,0 +1,97 @@
+﻿{
+  "profile_id": "pedestrian_interaction_scoping_default",
+  "profile_label": "Pedestrian Interaction Scoping Review Default",
+  "profile_status": "adopted_default",
+  "decision_order": [
+    "review_question_scope",
+    "eligibility_boundaries",
+    "source_type_policy",
+    "time_and_language_limits",
+    "primary_structure_axis",
+    "gap_priority_scheme",
+    "bibliography_governance",
+    "target_output_mode"
+  ],
+  "items": {
+    "review_question_scope": {
+      "label": "Review Question and Scope",
+      "status": "project_default",
+      "current_default": "Map how pedestrian crossing and pedestrian-vehicle interaction studies examine crossing decisions, gap acceptance, gaze and attention, and communication or environmental cues, with special attention to how study context changes the resulting evidence.",
+      "why_it_matters": "This sets the conceptual boundary of the scoping review and determines which studies count as in-scope evidence.",
+      "recommended_default": "Use a mapping-style scoping question rather than a single causal hypothesis.",
+      "decision_note": "Keep both conventional vehicle and automated vehicle interaction studies in scope unless the project owner later narrows the corpus.",
+      "project_value": "Broad scoping-review question covering pedestrian crossing, gap acceptance, gaze/attention, and pedestrian-vehicle interaction.",
+      "confirmation_prompt": "Only reopen this decision if the project should narrow to a single vehicle or interaction domain."
+    },
+    "eligibility_boundaries": {
+      "label": "Eligibility Boundaries",
+      "status": "project_default",
+      "current_default": "Include full-text empirical, simulation, observational, experimental, eye-tracking, and behavior-modeling studies that analyze pedestrian crossing, pedestrian attention, yielding interaction, gap acceptance, or interface effects. Exclude unreadable files, placeholder/demo files, purely technical perception-system papers with no pedestrian behavior analysis, and sources that cannot be charted into study-level evidence.",
+      "why_it_matters": "Inclusion and exclusion rules determine the credibility and reproducibility of the corpus.",
+      "recommended_default": "Make the include/exclude rules explicit for source type, topical relevance, and minimum charting quality.",
+      "decision_note": "The default corpus boundary centers on human behavior and interaction rather than pure perception or control engineering papers.",
+      "project_value": "Empirical and behavior-relevant studies stay in scope; non-behavior technical perception papers stay out of scope.",
+      "confirmation_prompt": "Revisit this only if the project should include non-empirical, purely technical, or adjacent system papers."
+    },
+    "source_type_policy": {
+      "label": "Source Type Policy",
+      "status": "project_default",
+      "current_default": "Keep journal articles and full conference papers in scope. Retain preprints only when no peer-reviewed version is available and the study is clearly relevant. Exclude editorials, opinion pieces, patents, and short abstracts.",
+      "why_it_matters": "Scoping reviews are judged partly by whether the source mix is appropriate and transparently defined.",
+      "recommended_default": "Decide explicitly whether the review includes journal articles only or also conferences, reports, theses, and preprints.",
+      "decision_note": "This keeps the review broad enough for scoping purposes without letting weak or non-citable sources dominate the synthesis.",
+      "project_value": "Journals and full conference papers are included; preprints are conditional; grey literature is excluded by default.",
+      "confirmation_prompt": "Revisit this if the project needs theses, reports, or broader grey literature."
+    },
+    "time_and_language_limits": {
+      "label": "Time And Language Limits",
+      "status": "project_default",
+      "current_default": "Do not impose a hard publication-year cutoff in the current local-corpus workflow. Prefer English full-text sources for the default manuscript unless the current corpus contains high-value non-English studies that should be retained explicitly.",
+      "why_it_matters": "Date and language restrictions strongly affect coverage claims and how results should be interpreted.",
+      "recommended_default": "State explicit year and language limits, or explicitly justify why no such limits were applied.",
+      "decision_note": "The workflow remains corpus-driven unless the target outlet later requires a strict recency window.",
+      "project_value": "No hard year cutoff by default; English-first manuscript policy with case-by-case handling for non-English sources.",
+      "confirmation_prompt": "Revisit this if the target venue requires a fixed publication window or stricter language rule."
+    },
+    "primary_structure_axis": {
+      "label": "Primary Structure Axis",
+      "status": "project_default",
+      "current_default": "Use research themes as the top-level structure. Treat methods, contexts, metrics, and samples as comparison dimensions inside each theme rather than parallel top-level chapters.",
+      "why_it_matters": "A stable primary axis prevents the review from mixing themes, methods, contexts, and datasets at the same level.",
+      "recommended_default": "Use research themes as the main chapter structure and treat methods, contexts, metrics, and samples as comparison dimensions.",
+      "decision_note": "The current preferred theme set is: traffic and environmental context; interface and design cues; gaze, attention, and perceptual behavior; crossing decision and gap acceptance; methodological differences, inconsistencies, and limitations.",
+      "project_value": "Theme-led scoping review structure.",
+      "confirmation_prompt": "Revisit this only if the manuscript should be reorganized around methods or research paradigms instead of themes."
+    },
+    "gap_priority_scheme": {
+      "label": "Gap Priority Scheme",
+      "status": "project_default",
+      "current_default": "Prioritize scoping-review gap types in this order: context heterogeneity, metric heterogeneity, sample heterogeneity, and methodological heterogeneity.",
+      "why_it_matters": "The chosen gap taxonomy determines what the review treats as unresolved and how future directions are framed.",
+      "recommended_default": "Prioritize heterogeneity-based gaps over vague claim-difference summaries.",
+      "decision_note": "Context and metric heterogeneity should anchor the main narrative unless the corpus later shows a stronger methodological or sample-driven signal.",
+      "project_value": "Context-first and metric-second gap storyline.",
+      "confirmation_prompt": "Revisit this if the verified gaps show a different hierarchy in the final corpus."
+    },
+    "bibliography_governance": {
+      "label": "Bibliography Governance",
+      "status": "project_default",
+      "current_default": "Auto-apply low-risk bibliographic fields such as DOI, venue, volume, issue, and pages. Keep authors, title, and year behind a manual confirmation gate. Allow partial gated apply only for the low-risk subset of review-then-apply candidates.",
+      "why_it_matters": "Citation metadata quality directly affects trust in the review and determines how much automation can be used safely.",
+      "recommended_default": "Keep identity-defining citation fields under manual review until the project owner confirms a looser policy.",
+      "decision_note": "This matches the current safe-apply plus gated-review implementation.",
+      "project_value": "Only low-risk bibliographic fields are auto-applied; identity fields remain manually governed.",
+      "confirmation_prompt": "Revisit this only if the project owner explicitly wants title, author, or year edits to be auto-applied."
+    },
+    "target_output_mode": {
+      "label": "Target Output Mode",
+      "status": "project_default",
+      "current_default": "Produce a submission-oriented scoping review manuscript draft rather than an internal evidence memo. The writing should follow PRISMA-ScR logic, maintain formal methods and appendix sections, and avoid matrix-internal language in the reader-facing manuscript.",
+      "why_it_matters": "The expected output mode determines tone, methods detail, appendix depth, and how conservative the synthesis should be.",
+      "recommended_default": "Choose explicitly between journal-style manuscript, internal scoping memo, or methods-forward protocol draft.",
+      "decision_note": "The default writing mode is now aligned to manuscript-style scoping review output rather than extraction-report output.",
+      "project_value": "Submission-oriented scoping review manuscript draft.",
+      "confirmation_prompt": "Revisit this only if the immediate goal changes to an internal memo or a protocol-only document."
+    }
+  }
+}

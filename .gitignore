@@ -1,0 +1,52 @@
+# Environment
+.env
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local databases / logs
+*.log
+
+# Build artifacts
+.dist/
+build/
+dist/
+
+# Local runtime artifacts
+.pydeps/
+.manual-smoke-*/
+.manual_smoke_*/
+.tmp*/
+.tmp-*/
+.pytest-temp-*/
+.pytest-tmp*/
+.pytest-bib-queue/
+pytest-cache-files-*/
+pytesttemp*/
+tmp*/
+
+# Generated review outputs
+data/generated/
+
+# Local corpora / databases
+data/*.db
+data/**/*.pdf
+data/manual_uploads/
+data/manual_uploads_aap/
+data/0402/
+data/parsed/
+data/raw/
+data/repository/
