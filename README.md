@@ -22,6 +22,23 @@ Given a local PDF corpus, ARIS-Lit can:
 6. run multi-stage writing review, style polish, and final audit
 7. export a full artifact bundle for inspection and revision
 
+## Why ARIS-Lit Stands Out
+
+The biggest differentiator is that ARIS-Lit treats review generation as a `governed evidence workflow`, not as a one-shot text generation task.
+
+In practice, that means:
+
+1. `Scoping Review oriented by design`
+   The system is built around charting, eligibility filtering, theme-led synthesis, and PRISMA-ScR-style reporting rather than raw extraction language.
+
+2. `Traceable evidence chain`
+   Final manuscripts are backed by charted studies, matrices, gap artifacts, workflow traces, and validation outputs, so the review can be audited instead of treated as a black box.
+
+3. `Post-generation governance`
+   ARIS-Lit does not stop at drafting. It also manages bibliography quality, review queues, autofix proposals, and final audit decisions so the manuscript can be revised systematically.
+
+This makes the project closer to a `scoping-review production system` than a generic PDF-to-essay generator.
+
 ## Architecture At A Glance
 
 ```mermaid
