@@ -1,13 +1,76 @@
 # ARIS-Lit
 
-A tool-first, model-augmented literature review pipeline with a staged Shadow Workflow for writing and review.
+ARIS-Lit is a scoping-review-oriented literature review system that turns a folder of PDFs into an auditable review package with charted studies, synthesis artifacts, workflow traces, and manuscript outputs.
+
+The current `Architecture 2.0` baseline is designed to make the generated manuscript read more like a real review paper and less like a raw extraction report.
+
+## GitHub About Snippet
+
+If you want a ready-to-paste repository description, short blurb, and suggested topics for the GitHub project page, use:
+
+1. `docs/GITHUB_ABOUT_2.0.md`
+
+## What The Project Does
+
+Given a local PDF corpus, ARIS-Lit can:
+
+1. parse documents into structured chunks
+2. chart study-level information from the papers
+3. build an evidence matrix and synthesis map
+4. identify and verify review gaps
+5. generate a scoping-review-style manuscript
+6. run multi-stage writing review, style polish, and final audit
+7. export a full artifact bundle for inspection and revision
+
+## Architecture At A Glance
+
+```mermaid
+flowchart LR
+    A["PDF Corpus / Retrieval Sources"] --> B["Parsing"]
+    B --> C["Charting"]
+    C --> D["Eligibility Filtering"]
+    D --> E["Analysis + Evidence Matrix"]
+    E --> F["Gap Identification"]
+    F --> G["Organization Selection"]
+    G --> H["Shadow Workflow Writing"]
+    H --> I["Validation + PRISMA-ScR Compliance"]
+    I --> J["Markdown / LaTeX / DOCX Review Outputs"]
+    H --> K["Workflow Artifacts"]
+    C --> L["Charting Artifacts"]
+    E --> M["Matrix / Coverage / Contradiction Artifacts"]
+    J --> N["Bibliography Governance"]
+```
+
+## Architecture 2.0
+
+`Architecture 2.0` is the current stable baseline.
+
+Its main shifts are:
+
+1. `Scoping Review first`
+   External outputs are organized as review artifacts and manuscript sections rather than internal matrix-report language.
+
+2. `Charting replaces extraction in public-facing language`
+   The project still supports legacy extraction aliases internally, but `charting` is now the preferred term in docs, summaries, and APIs.
+
+3. `Canonical study identity`
+   Duplicate or drifting paper identifiers are reconciled before final included-study counts are reported.
+
+4. `Eligibility filtering and theme sanitization`
+   Out-of-scope studies and internal pipeline pseudo-themes are blocked before they pollute the manuscript.
+
+5. `Layered Shadow Workflow`
+   Writing is staged through `global_plan -> section_plan -> paragraph_plan -> section_draft -> style_polish -> final_audit -> version_select`.
+
+6. `Bibliography governance`
+   The system produces bibliography quality reports, review queues, autofix proposals, and applied-autofix traces instead of treating references as a final formatting afterthought.
 
 ## Quick Start
 
-If you want the fastest path to a full review run:
+If you want the fastest path to a full local review run:
 
 1. set `MINIMAX_API_KEY` in `.env`
-2. place your PDFs in a single folder such as `data/my_review_pdfs`
+2. place your PDFs in a single directory such as `data/my_review_pdfs`
 3. run:
 
 ```bash
@@ -15,7 +78,7 @@ python scripts/cli.py check-llm-router
 python scripts/run_local_review.py --pdf-dir data/my_review_pdfs --title "My Scoping Review" --no-compile
 ```
 
-4. open:
+4. open the generated outputs:
    - `data/generated/<run>/review.docx`
    - `data/generated/<run>/summary.json`
    - `data/generated/<run>/workflow/audit_report.json`
@@ -25,43 +88,52 @@ Quick-start docs:
 1. `docs/QUICK_START_2.0.md`
 2. `docs/QUICK_START_2.0.docx`
 
-## Architecture 2.0
+## Repository Map
 
-The project now runs on the `Architecture 2.0` baseline.
+The most important directories are:
 
-This version is centered on:
+1. `api/`
+   FastAPI app and route handlers.
 
-1. `Scoping Review`-oriented manuscript generation
-2. `charting` as the preferred external term for study structuring
-3. canonical study identity control before final included-study counting
-4. explicit eligibility filtering and theme sanitization
-5. layered Shadow Workflow drafting and audit
-6. bibliography quality governance with review queues and autofix artifacts
+2. `core/models/`
+   Domain models for papers, profiles, drafts, gaps, and workflow objects.
 
-Recommended reading:
+3. `services/`
+   The main system logic.
 
-1. `docs/ARCHITECTURE_2.0.md`
-2. `docs/USER_GUIDE_2.0.md`
-3. `progress/STATUS.md`
-4. `progress/WORKLOG.md`
+4. `services/review/`
+   Scoping-review method artifacts such as protocol, screening, PRISMA flow, decisions, eligibility, and charting support.
 
-## Current Default
+5. `services/writing/`
+   Shadow Workflow orchestration, planning, drafting, validation, style polishing, and final selection.
 
-The project now defaults to the upgraded writing chain:
+6. `services/analysis/`
+   Evidence matrix construction, contradiction detection, synthesis mapping, and gap generation.
 
-1. `global_plan`
-2. `section_plan`
-3. `paragraph_plan`
-4. `section_draft`
-5. `style_polish`
-6. `final_audit`
-7. `version_select`
+7. `scripts/`
+   CLI and top-level operational scripts.
 
-This workflow is the recommended top-level path for local review runs, CLI review commands, and the workflow API routes.
+8. `docs/`
+   User-facing and developer-facing documentation.
 
-## Current Default Model Topology
+## Main Output Families
 
-The current validated runtime default is:
+A successful end-to-end run typically produces:
+
+1. `review.md`, `review.tex`, `review.docx`
+2. `summary.json`
+3. `protocol.json`
+4. `review_decisions.json`
+5. `charting_schema.json`, `charting_process.json`, `charted_studies.json`
+6. `matrix.json`, `coverage.json`, `contradiction.json`, `synthesis_map.json`
+7. `verified_gaps.json`, `scored_gaps.json`
+8. `workflow/*`
+9. `prisma_scr_compliance.json`
+10. `bib_quality_report.json`, `bib_review_queue.json`, `bib_autofix_report.json`, `bib_autofix_applied.json`
+
+## Current Default Runtime
+
+The current validated default profile is `MiniMax-only`:
 
 1. `executor = MiniMax-M2.7`
 2. `critic = MiniMax-M2.7`
@@ -72,43 +144,21 @@ Default provider wiring:
 
 1. MiniMax via `https://api.minimax.io/v1`
 
-The previous mixed-vendor configuration is still preserved as an alternate config:
+An alternate mixed-vendor router is still preserved:
 
 1. `config/llm_router.mixed_vendor.json`
 
-## Current Status
+## Verified Baseline
 
-1. Architecture 2.0 baseline: implemented
-2. Scoping-review artifact layer: available
-3. CLI and top-level scripts: switched to workflow by default
-4. Default MiniMax-only real run: passed
-5. Current focused regression suite: `51 passed`
+The current validated end-to-end baseline is:
 
-Current validated full-review artifact directory:
-
-```text
-data/generated/local_review_0402_minimax_finalfix_20260405
-```
-
-Latest observed workflow summary:
-
-1. `selected_track = audited`
-2. `audit_status = accept`
-3. `validation = pass`
-4. `included_studies = 19`
-
-## What The Pipeline Covers
-
-The full system supports:
-
-1. literature retrieval
-2. PDF parsing
-3. structured charting
-4. claims-evidence matrix generation
-5. synthesis and gap analysis
-6. scoping-review drafting with Markdown and LaTeX
-7. multi-stage review, polishing, audit, and version selection
-8. bibliography quality governance and autofix reporting
+1. output directory: `data/generated/local_review_0402_minimax_finalfix_20260405`
+2. parsed PDFs: `23`
+3. excluded as out-of-scope: `1`
+4. canonical included studies in manuscript: `19`
+5. workflow final track: `audited`
+6. final audit: `accept`
+7. manuscript validation: `pass`
 
 ## Recommended Entry Points
 
@@ -133,12 +183,6 @@ python scripts/cli.py run-workflow-writing \
 python scripts/cli.py check-llm-router
 ```
 
-### Full user guide
-
-For a step-by-step guide covering configuration, PDF preparation, commands, outputs, and troubleshooting:
-
-1. `docs/USER_GUIDE_2.0.md`
-
 ## API Surface
 
 Low-level endpoints remain available:
@@ -156,22 +200,19 @@ Workflow endpoints are the preferred top-level routes:
 1. `POST /workflow/writing/run`
 2. `POST /workflow/review/local/run`
 
-More details:
+## Documentation Guide
 
-1. `docs/API_USAGE.md`
-2. `docs/ENVIRONMENT.md`
-3. `docs/SHADOW_WORKFLOW_MODEL_SETUP.md`
+If you are new to the project, start here:
+
+1. `docs/QUICK_START_2.0.md`
+2. `docs/USER_GUIDE_2.0.md`
+3. `docs/ARCHITECTURE.md`
 4. `docs/ARCHITECTURE_2.0.md`
-5. `docs/USER_GUIDE_2.0.md`
 
-## Operating Rule
-
-Before continuing implementation, read:
+If you are maintaining the project, also read:
 
 1. `progress/STATUS.md`
 2. `progress/WORKLOG.md`
-3. `docs/ARCHITECTURE_2.0.md`
-4. `docs/USER_GUIDE_2.0.md`
 
 ## Canonical Status Files
 

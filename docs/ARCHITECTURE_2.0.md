@@ -1,12 +1,42 @@
 # ARIS-Lit Architecture 2.0
 
-Updated: 2026-04-05
+Updated: 2026-04-09
+
+## Executive Summary
+
+Architecture 2.0 is the current system baseline for ARIS-Lit.
+
+It moves the project away from a generic extraction-oriented review generator and toward a `scoping-review-oriented`, `artifact-auditable`, and `study-identity-aware` literature synthesis system.
+
+In practical terms, this means:
+
+1. local PDFs are parsed and charted into study-level artifacts
+2. included studies are filtered and normalized before synthesis
+3. a staged Shadow Workflow turns evidence structures into a manuscript
+4. PRISMA-ScR and bibliography governance are treated as architecture, not as late documentation cleanup
+
+## System Diagram
+
+```mermaid
+flowchart TD
+    A["Sources: local PDFs / retrieval outputs"] --> B["Parsing"]
+    B --> C["Charting"]
+    C --> D["Eligibility Filtering"]
+    D --> E["Canonical Study Identity"]
+    E --> F["Analysis + Evidence Matrix"]
+    F --> G["Gap Identification"]
+    G --> H["Organization Selection"]
+    H --> I["Shadow Workflow Writing"]
+    I --> J["Validation + PRISMA-ScR Compliance"]
+    J --> K["Review Outputs"]
+    I --> L["Workflow Artifacts"]
+    C --> M["Charting Artifacts"]
+    K --> N["Bibliography Governance"]
+```
 
 ## Overview
 
-Architecture 2.0 marks the transition from an extraction-oriented review generator to a scoping-review-oriented, artifact-auditable literature synthesis system.
-
-The defining shift is not only better prose generation. The system now treats a review as a governed workflow with:
+Architecture 2.0 treats a review as a governed workflow with:
 
 - explicit review decisions
 - scoping-review method artifacts
@@ -16,7 +46,7 @@ The defining shift is not only better prose generation. The system now treats a 
 - layered workflow drafting and audit
 - bibliography quality governance
 
-In short, 2.0 is designed to produce a manuscript that reads like a `Scoping Review`, while keeping the full internal evidence trail available for audit and revision.
+The goal is to produce a manuscript that reads like a `Scoping Review` while keeping the evidence trail inspectable all the way back to the charted studies and matrix artifacts.
 
 ## Design Goals
 
@@ -49,11 +79,40 @@ The primary pipeline is now:
 3. Parsing
 4. Charting
 5. Eligibility filtering
-6. Analysis
-7. Gap identification
-8. Organization selection
-9. Workflow writing and audit
-10. Scoping-review compliance and bibliography governance
+6. Canonical study identity
+7. Analysis
+8. Gap identification
+9. Organization selection
+10. Workflow writing and audit
+11. Scoping-review compliance and bibliography governance
+
+## Repository Architecture Map
+
+For contributors browsing the GitHub repository, these directories matter most:
+
+1. `api/`
+   FastAPI application entrypoints and route contracts.
+
+2. `core/models/`
+   Paper, profile, draft, gap, and workflow data models.
+
+3. `services/analysis/`
+   Matrix construction, contradiction analysis, synthesis mapping, and gap logic.
+
+4. `services/review/`
+   Protocol, decisions, screening, eligibility, PRISMA flow, charting support, and study identity logic.
+
+5. `services/writing/`
+   Outline planning, paragraph planning, drafting, review, style polish, final audit, and version selection.
+
+6. `services/bib/`
+   Bibliography quality checks, review queues, autofix proposals, and applied-autofix tracking.
+
+7. `scripts/`
+   CLI commands and top-level local review runners.
+
+8. `docs/`
+   User guides, architecture references, and operational documentation.
 
 ## Scoping Review Operating Model
 
@@ -61,9 +120,9 @@ Architecture 2.0 aligns the project with a `PRISMA-ScR` style operating model.
 
 ### 1. Review Question And Scope
 
-- Define the review problem and scope as a scoping review.
+- Define the review problem and scope explicitly as a scoping review.
 - Capture project defaults through `review_decisions.json`.
-- Keep review framing explicit rather than implicit in prompts.
+- Keep review framing explicit rather than buried inside prompts.
 
 ### 2. Protocol Layer
 
@@ -126,7 +185,7 @@ Compatibility rule:
 
 This is one of the most important 2.0 additions.
 
-The system now reconciles duplicate or drifting paper identifiers into canonical study identities before final synthesis.
+The system reconciles duplicate or drifting paper identifiers into canonical study identities before final synthesis.
 
 Why it matters:
 
@@ -166,7 +225,7 @@ Primary artifacts:
 
 ### 8. Gap Layer
 
-Gap generation is no longer driven by a single vague “claim differences” statement.
+Gap generation is no longer driven by a single vague `claim differences` statement.
 
 Architecture 2.0 prefers explicit gap families such as:
 
@@ -196,7 +255,7 @@ This means:
 
 - major research themes are the primary organizing axis
 - methods, contexts, metrics, and samples act as comparison dimensions
-- task/factor/method are no longer allowed to compete equally as independent first-level structures
+- task, factor, and method are no longer allowed to compete equally as independent first-level structures
 
 Primary artifact:
 
@@ -283,7 +342,7 @@ The router remains role-based:
 - `stylist`
 - `auditor`
 
-However, the verified 2.0 baseline now defaults to `MiniMax-only` routing because the prior mixed-vendor route was unstable under the third-party gateway.
+However, the verified 2.0 baseline now defaults to `MiniMax-only` routing because the prior mixed-vendor route was unstable under the current third-party gateway.
 
 Default operational profile:
 
@@ -457,6 +516,25 @@ Baseline outcome:
 - final audit `accept`
 
 This is the reference run that demonstrates the 2.0 architecture working end-to-end.
+
+## Companion Documents
+
+To understand the project from different angles:
+
+1. `README.md`
+   GitHub-facing overview, quick start, and repository map.
+
+2. `docs/ARCHITECTURE.md`
+   Short architecture landing page.
+
+3. `docs/USER_GUIDE_2.0.md`
+   End-user operating guide.
+
+4. `progress/STATUS.md`
+   Current project state.
+
+5. `progress/WORKLOG.md`
+   Change history and implementation record.
 
 ## Known Boundaries
 

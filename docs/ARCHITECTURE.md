@@ -1,98 +1,122 @@
 # ARIS-Lit Architecture
 
-Updated: 2026-04-03
+Updated: 2026-04-09
 
-## Core Principle
+## Purpose
 
-Tool-first, model-augmented, artifact-auditable literature review generation.
+This document is the short architectural entry point for the repository.
 
-The project now treats `charting` as the preferred external term for the study-level structuring stage. Legacy `extraction` names remain available as compatibility aliases where needed.
+If you want the full system description, read:
 
-## Primary Pipeline
+1. `docs/ARCHITECTURE_2.0.md`
+
+If you want the operator guide, read:
+
+1. `docs/USER_GUIDE_2.0.md`
+
+## One-Sentence Summary
+
+ARIS-Lit is a scoping-review-oriented literature review pipeline that turns local PDFs into charted studies, evidence synthesis artifacts, and an audited manuscript package.
+
+## System Shape
+
+The repository now follows this top-level shape:
+
+1. `input layer`
+   Retrieval sources or local PDF folders.
+
+2. `evidence preparation layer`
+   Parsing, charting, study identity normalization, and eligibility filtering.
+
+3. `synthesis layer`
+   Evidence matrix construction, contradiction analysis, synthesis mapping, and gap generation.
+
+4. `manuscript layer`
+   Theme-led outline generation, Shadow Workflow drafting, style polish, final audit, and version selection.
+
+5. `governance layer`
+   PRISMA-ScR compliance checks, review decisions, bibliography governance, and artifact auditability.
+
+## Core Pipeline
+
+The default pipeline is:
 
 1. Retrieval
 2. Deduplication
 3. Parsing
 4. Charting
-5. Analysis
-6. Gap identification
-7. Workflow writing and audit
+5. Eligibility filtering
+6. Analysis
+7. Gap identification
+8. Organization selection
+9. Workflow writing and audit
+10. Compliance and bibliography governance
 
-## Stage Responsibilities
+## Architectural Priorities In 2.0
 
-### 1. Retrieval
+The current baseline is built around:
 
-- Aggregate candidate records from search sources or local PDF collections.
-- Normalize query plans and source metadata.
+1. `Scoping Review orientation`
+   Manuscripts should read like review papers, not internal matrix reports.
 
-### 2. Deduplication
+2. `Charting-first public language`
+   The project now uses `charting` as the preferred user-facing term.
 
-- Resolve duplicate candidate records into canonical paper entities.
+3. `Canonical included-study counting`
+   Final study counts are based on reconciled study identities rather than raw row counts.
 
-### 3. Parsing
+4. `Theme-led organization`
+   Themes are the main organizing axis; methods, contexts, samples, and metrics are comparison dimensions.
 
-- Fetch or load PDFs.
-- Extract text from the document.
-- Split content into sections and chunks.
+5. `Layered Shadow Workflow`
+   Writing is staged and auditable instead of being generated in one pass.
 
-### 4. Charting
+6. `Governed bibliography updates`
+   Bibliography quality, review queues, and autofix traces are part of the architecture.
 
-- Build study-level structured profiles from parsed chunks.
-- Preserve claims, methods, contexts, measures, samples, and limitations.
-- Export charting artifacts such as `charting_schema.json`, `charting_process.json`, and `charted_studies.json`.
+## Repository Modules
 
-### 5. Analysis
+The most important code areas are:
 
-- Build claims-evidence matrices.
-- Analyze coverage, contradictions, and synthesis signals.
+1. `api/`
+   FastAPI entrypoints.
 
-### 6. Gap Identification
+2. `core/models/`
+   Domain and workflow models.
 
-- Generate candidate gaps.
-- Verify and score them.
-- Prefer explicit scoping-review gap types such as context, metric, sample, and methodological heterogeneity.
+3. `services/analysis/`
+   Matrix, contradiction, synthesis, and gap logic.
 
-### 7. Workflow Writing And Audit
+4. `services/review/`
+   Protocol, screening, PRISMA flow, decisions, eligibility, charting support, and study identity.
 
-- Build a global plan.
-- Debate section and paragraph plans.
-- Draft sections.
-- Run style polish.
-- Run final audit.
-- Select the final safe, polished, or audited track.
+5. `services/writing/`
+   Planning, drafting, validation, review, audit, and final version selection.
 
-## Scoping Review Orientation
+6. `services/bib/`
+   Bibliography governance, quality checks, review queues, and autofix handling.
 
-The current architecture is being aligned to a `PRISMA-ScR`-style scoping review workflow:
+7. `scripts/`
+   CLI and top-level local review runners.
 
-1. Question framing
-2. Protocol metadata
-3. Search and source audit
-4. Screening metadata and flow
-5. Data charting
-6. Evidence mapping and synthesis
-7. Manuscript generation
-8. PRISMA-ScR compliance validation
+## Main Artifact Families
 
-## Major Artifact Families
+Key outputs include:
 
-- `summary.json`
-- `protocol.json`
-- `review_decisions.json`
-- `information_sources.json`
-- `search_metadata.json`
-- `screening_metadata.json`
-- `prisma_flow.json`
-- `charting_schema.json`
-- `charting_process.json`
-- `charted_studies.json`
-- `matrix.json`
-- `verified_gaps.json`
-- `workflow/*`
+1. `summary.json`
+2. `protocol.json`
+3. `review_decisions.json`
+4. `charted_studies.json`
+5. `matrix.json`
+6. `verified_gaps.json`
+7. `workflow/*`
+8. `prisma_scr_compliance.json`
+9. `review.md`, `review.tex`, `review.docx`
+10. `bib_quality_report.json`, `bib_review_queue.json`, `bib_autofix_report.json`
 
-## Workflow Layers
+## Shadow Workflow
 
-The Shadow Workflow writing chain runs:
+The manuscript workflow runs in these stages:
 
 1. `global_plan`
 2. `section_plan`
@@ -102,7 +126,18 @@ The Shadow Workflow writing chain runs:
 6. `final_audit`
 7. `version_select`
 
-## Current Naming Rule
+## Runtime Default
 
-- Prefer `charting` in user-facing docs, summaries, and APIs.
-- Preserve `extraction` as a compatibility alias in legacy code paths, APIs, and exported summary fields until downstream tooling has fully migrated.
+The currently validated default route is `MiniMax-only`:
+
+1. `executor = MiniMax-M2.7`
+2. `critic = MiniMax-M2.7`
+3. `stylist = MiniMax-M2.7`
+4. `auditor = MiniMax-M2.7`
+
+## Where To Read Next
+
+1. `docs/ARCHITECTURE_2.0.md` for the full 2.0 design
+2. `docs/QUICK_START_2.0.md` for the fastest usage path
+3. `docs/USER_GUIDE_2.0.md` for complete operating instructions
+4. `progress/STATUS.md` for the current project status
